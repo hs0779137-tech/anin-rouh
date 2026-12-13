@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أنين الروح | مناجاة ومدح</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#000;color:#fff;font-family:Arial;text-align:center}
+.poster{max-width:520px;margin:0 auto;background:linear-gradient(180deg,#1a0f00,#000 60%,#0a2a0a);border:3px solid #FFC107;padding:12px;min-height:620px}
+.header{background:rgba(0,0,0,.85);border:2px solid #FFC107;border-radius:15px;padding:12px}
+.header h1{color:#FFC107;font-size:24px;margin:5px}
+.bio{font-size:14px;line-height:1.7;color:#ddd}
+.main{display:flex;gap:10px;margin-top:12px}
+.my-photo,.video-card{flex:1;background:rgba(0,0,0,.8);border:2px solid #FFC107;border-radius:15px;padding:10px}
+.my-photo img,.video-card img{width:100%;height:240px;object-fit:cover;border-radius:10px;background:#222}
+.video-card{border-style:dashed}
+.follow{background:#FE2C55;color:#fff;padding:13px;border-radius:12px;display:block;text-decoration:none;font-weight:bold;margin-top:12px}
+.panel{max-width:520px;margin:10px auto;background:#1a1a1a;padding:15px;border-radius:15px;text-align:right}
+.panel input{width:100%;padding:11px;border-radius:8px;border:none;margin:6px 0}
+.panel button{background:#FFC107;padding:11px 18px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin:4px}
+.share{color:gold;word-break:break-all;margin-top:10px}
+.drop{border:2px dashed #FFC107;padding:10px;border-radius:10px;text-align:center;color:gold;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+<div class="header">
+<h1>أنين الروح | مناجاة ومدح</h1>
+<b>@aneenalrouh1</b>
+<div class="bio">🥀 حين يعجز القلب عن الكلام… يناجي الله<br>🕊️ ويبوح بحب رسول الله ﷺ</div>
+</div>
+<div class="main">
+<div class="my-photo">
+<img id="myImg" src="https://via.placeholder.com/300x400.png?text=صورتك">
+<div style="color:#FFC107;font-weight:bold">صورتك هنا</div>
+</div>
+<div class="video-card">
+<div id="videoBox"><div style="font-size:20px;font-weight:bold">ضع هنا صورة<br>الفيديو الجديد</div></div>
+<a class="follow" id="followBtn" href="https://www.tiktok.com/@aneenalrouh1" target="_blank">🔔 اشترك الآن - Follow</a>
+</div>
+</div>
+</div>
+<div class="panel">
+<h3 style="color:gold;text-align:center">⚙️ لوحة تحكم محمد</h3>
+<label>1. غير صورتك:</label>
+<input type="file" accept="image/*" onchange="changePhoto(event)">
+<label>2. غير الخلفية - اسحب صورة:</label>
+<div class="drop">اسحب صورة الخلفية هنا<br><input type="file" accept="image/*" onchange="changeBg(event)"></div>
+<label>3. صورة الفيديو - اسحبها هنا:</label>
+<div class="drop">اسحب صورة الفيديو هنا<br><input type="file" accept="image/*" onchange="changeVideoImg(event)"></div>
+<label>4. رابط الفيديو:</label>
+<input id="videoLink" placeholder="الصق رابط فيديو تيك توك هنا - حتى لو رسالة كاملة">
+<label>5. رابط القناة:</label>
+<input id="channelLink" value="https://www.tiktok.com/@aneenalrouh1">
+<button onclick="saveAll()">💾 حفظ وعمل لينك صغير</button>
+<div class="share" id="shareOut"></div>
+</div>
+<script>
+let videoImgData='';
+function cleanLink(text){let m=text.match(/https?:\/\/[^\s\u0600-\u06FF]+/);return m?m[0]:text.trim();}
+function changePhoto(e){let r=new FileReader();r.onload=()=>document.getElementById('myImg').src=r.result;r.readAsDataURL(e.target.files[0]);}
+function changeBg(e){let r=new FileReader();r.onload=()=>document.getElementById('poster').style.background='linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.75)),url('+r.result+') center/cover';r.readAsDataURL(e.target.files[0]);}
+function changeVideoImg(e){let r=new FileReader();r.onload=()=>{videoImgData=r.result;document.getElementById('videoBox').innerHTML='<img src="'+r.result+'">';};r.readAsDataURL(e.target.files[0]);}
+function saveAll(){
+let v=cleanLink(document.getElementById('videoLink').value);
+let c=cleanLink(document.getElementById('channelLink').value);
+if(c)document.getElementById('followBtn').href=c;
+if(v)document.getElementById('videoBox').innerHTML='<a href="'+v+'" target="_blank"><img src="'+(videoImgData||'https://via.placeholder.com/300x400.png?text=اضغط+للمشاهدة')+'"></a>';
+let share=location.origin+location.pathname+'?v='+encodeURIComponent(v||'')+'&c='+encodeURIComponent(c||'');
+document.getElementById('shareOut').innerHTML='انسخ ده واعمله قصير في is.gd باسم anin-rouh:<br><b>'+share+'</b><br><button onclick="navigator.clipboard.writeText(\''+share+'\')">نسخ اللينك</button>';
+}
+const p=new URLSearchParams(location.search);
+if(p.get('v')){document.querySelector('.panel').style.display='none';document.getElementById('videoBox').innerHTML='<a href="'+p.get('v')+'" target="_blank"><img src="https://via.placeholder.com/300x400.png?text=اضغط+لمشاهدة+الفيديو"></a>';}
+if(p.get('c'))document.getElementById('followBtn').href=p.get('c');
+</script>
+</body>
+</html>
