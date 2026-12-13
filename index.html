@@ -6,7 +6,7 @@
 <title>أنين الروح | مناجاة ومدح</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#000;color:#fff;font-family:Arial;text-align:center}
-.poster{max-width:540px;margin:0 auto;min-height:100vh;background:#000 url('bg.jpg') center/cover;position:relative;border:3px solid #FFC107;overflow:hidden}
+.poster{max-width:540px;margin:0 auto;min-height:100vh;background:#111 center/cover;position:relative;border:3px solid #FFC107;overflow:hidden}
 .top{background:#fff;color:#000;padding:14px;position:relative;z-index:3}
 .top h1{font-size:24px;margin:0}
 .top b{color:#FE2C55}
@@ -24,16 +24,16 @@
 </style>
 </head>
 <body>
-<div class="poster">
+<div class="poster" id="poster">
 <div class="top">
 <h1>أنين الروح | مناجاة ومدح</h1>
 <b>@aneenalrouh1</b>
 <p>🥀 حين يعجز القلب عن الكلام… يناجي الله<br>🕊️ ويبوح بحب رسول الله ﷺ</p>
 </div>
 <div class="torn"></div>
-<div class="me"><img src="photo.png"></div>
+<div class="me"><img id="photoImg" src=""></div>
 <div class="video-box">
-<img src="video.jpg">
+<img id="videoImg" src="">
 <h3 style="color:#FFC107;margin:8px">الفيديو الجديد</h3>
 <a class="watch" id="watchBtn" href="https://www.tiktok.com/@aneenalrouh1" target="_blank">▶️ اضغط لمشاهدة الفيديو</a>
 </div>
@@ -41,26 +41,41 @@
 </div>
 
 <div class="panel">
-<h3 style="color:gold;text-align:center">⚙️ لوحة محمد - الروابط بس</h3>
-<label>رابط الفيديو الجديد:</label>
-<input id="videoLink" placeholder="الصق رابط الفيديو هنا">
-<label>رابط القناة لزر الاشتراك:</label>
+<h3 style="color:gold;text-align:center">⚙️ لوحة محمد - غير الصور كل مرة</h3>
+<label>1. لينك صورتك الجديدة:</label>
+<input id="photoLink" placeholder="الصق لينك صورتك هنا">
+<label>2. لينك خلفية الأكونت الجديدة:</label>
+<input id="bgLink" placeholder="الصق لينك الخلفية هنا">
+<label>3. لينك صورة الفيديو الجديد:</label>
+<input id="videoImgLink" placeholder="الصق لينك صورة الفيديو هنا">
+<label>4. رابط الفيديو:</label>
+<input id="videoLink" placeholder="الصق رابط فيديو تيك توك">
+<label>5. رابط القناة:</label>
 <input id="channelLink" value="https://www.tiktok.com/@aneenalrouh1">
-<button onclick="saveAll()">💾 حفظ وعمل لينك للعملاء</button>
+<button onclick="saveAll()">💾 اعمل لينك جديد بالصور الجديدة</button>
 <div id="shareOut" style="color:gold;word-break:break-all;margin-top:10px"></div>
-<p style="color:#aaa;font-size:12px">عشان تغير الخلفية: ارفع صورة جديدة باسم bg.jpg. عشان تغير صورتك: ارفع باسم photo.png. عشان تغير صورة الفيديو: ارفع باسم video.jpg</p>
+<p style="color:#aaa;font-size:12px">عشان تجيب لينك صورة: ارفعها على موقع postimages.org وخد Direct Link والصقه هنا.</p>
 </div>
 <script>
 function cleanLink(t){let m=t.match(/https?:\/\/[^\s\u0600-\u06FF]+/);return m?m[0]:t.trim();}
 function saveAll(){
+let ph=cleanLink(document.getElementById('photoLink').value);
+let bg=cleanLink(document.getElementById('bgLink').value);
+let vi=cleanLink(document.getElementById('videoImgLink').value);
 let v=cleanLink(document.getElementById('videoLink').value);
 let c=cleanLink(document.getElementById('channelLink').value);
+if(ph)document.getElementById('photoImg').src=ph;
+if(bg)document.getElementById('poster').style.backgroundImage='url('+bg+')';
+if(vi)document.getElementById('videoImg').src=vi;
 if(c)document.getElementById('followBtn').href=c;
 if(v)document.getElementById('watchBtn').href=v;
-let share=location.origin+location.pathname+'?v='+encodeURIComponent(v||'')+'&c='+encodeURIComponent(c||'');
-document.getElementById('shareOut').innerHTML='ده لينك العملاء، انسخه وابعته:<br><b>'+share+'</b><br>واعمله قصير في is.gd باسم anin-rouh';
+let share=location.origin+location.pathname+'?photo='+encodeURIComponent(ph)+'&bg='+encodeURIComponent(bg)+'&vimg='+encodeURIComponent(vi)+'&v='+encodeURIComponent(v)+'&c='+encodeURIComponent(c);
+document.getElementById('shareOut').innerHTML='ده لينك العملاء بالصور الجديدة، انسخه وابعته:<br><b>'+share+'</b><br>واعمله قصير في is.gd باسم anin-rouh';
 }
 const p=new URLSearchParams(location.search);
+if(p.get('photo'))document.getElementById('photoImg').src=p.get('photo');
+if(p.get('bg'))document.getElementById('poster').style.backgroundImage='url('+p.get('bg')+')';
+if(p.get('vimg'))document.getElementById('videoImg').src=p.get('vimg');
 if(p.get('v')){document.querySelector('.panel').style.display='none';document.getElementById('watchBtn').href=p.get('v');}
 if(p.get('c'))document.getElementById('followBtn').href=p.get('c');
 </script>
