@@ -3,101 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أنين الروح | تصميم فاضي</title>
+<title>أنين الروح | مناجاة ومدح</title>
 <style>
-*{box-sizing:border-box} body{margin:0;background:#222;color:#fff;font-family:Arial;text-align:center}
-.poster{max-width:540px;margin:0 auto;min-height:100vh;background:#fff;position:relative;border:3px solid #000;overflow:hidden}
-.top{background:#fff;color:#000;padding:14px;position:relative;z-index:2}
-.top h1{font-size:24px;margin:0;color:#000}
+*{box-sizing:border-box} body{margin:0;background:#000;color:#fff;font-family:Arial;text-align:center}
+.poster{max-width:540px;margin:0 auto;min-height:100vh;background:#000 url('bg.jpg') center/cover;position:relative;border:3px solid #FFC107;overflow:hidden}
+.top{background:#fff;color:#000;padding:14px;position:relative;z-index:3}
+.top h1{font-size:24px;margin:0}
 .top b{color:#FE2C55}
 .top p{font-size:13px;color:#333;line-height:1.6}
-.torn{height:35px;background:#fff;clip-path:polygon(0 0,5% 100%,10% 0,15% 90%,20% 10%,25% 100%,30% 0,35% 90%,40% 10%,45% 100%,50% 0,55% 90%,60% 10%,65% 100%,70% 0,75% 90%,80% 10%,85% 100%,90% 0,95% 90%,100% 0)}
-.bg-drop{position:absolute;inset:0;z-index:1;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
-.bg-drop.empty{background:#eee;border:3px dashed #999;color:#666}
-.man-drop{position:relative;z-index:5;margin:5px 14px;height:420px;border:3px dashed #FE2C55;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#333;background:rgba(255,255,255,.7);overflow:hidden}
-.man-drop img{width:100%;height:100%;object-fit:cover}
-.man-drop.empty{background:#f5f5f5}
-.video-drop{position:relative;z-index:5;background:#fff;border:2px dashed #000;border-radius:15px;padding:10px;margin:10px 14px;color:#333;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.video-drop img{width:100%;height:200px;object-fit:cover;border-radius:10px}
-.follow{background:#FE2C55;color:#fff;padding:15px;border-radius:14px;display:block;text-decoration:none;font-weight:bold;font-size:19px;margin:12px 14px}
+.torn{height:32px;background:#fff;clip-path:polygon(0 0,5% 100%,10% 0,15% 90%,20% 10%,25% 100%,30% 0,35% 90%,40% 10%,45% 100%,50% 0,55% 90%,60% 10%,65% 100%,70% 0,75% 90%,80% 10%,85% 100%,90% 0,95% 90%,100% 0);position:relative;z-index:3}
+.me{position:relative;z-index:5;margin-top:-5px}
+.me img{width:96%;max-height:460px;object-fit:cover;object-position:top;filter:drop-shadow(0 20px 25px rgba(0,0,0,.9))}
+.video-box{background:rgba(0,0,0,.88);border:2px solid #FFC107;border-radius:18px;padding:12px;margin:10px 14px;position:relative;z-index:5}
+.video-box img{width:100%;height:200px;object-fit:cover;border-radius:12px}
+.watch{background:#fff;color:#000;padding:12px;border-radius:12px;display:block;text-decoration:none;font-weight:bold;margin-top:10px}
+.follow{background:#FE2C55;color:#fff;padding:15px;border-radius:14px;display:block;text-decoration:none;font-weight:bold;font-size:19px;margin:12px 14px;position:relative;z-index:5}
 .panel{max-width:540px;margin:10px auto;background:#1a1a1a;padding:15px;border-radius:15px;text-align:right}
 .panel input{width:100%;padding:11px;border-radius:8px;border:none;margin:6px 0}
 .panel button{background:#FFC107;padding:11px 18px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
-.drop-hint{background:#000;color:#fff;padding:8px 15px;border-radius:20px;font-size:14px}
 </style>
 </head>
 <body>
-
-<div class="poster" id="poster">
-<!-- الخلفية - فاضية - اسحب صورتك هنا -->
-<div class="bg-drop empty" id="bgBox">
-<div class="drop-hint">⬇️ اسحب هنا خلفية صفحة الأكونت</div>
-</div>
-
-<div class="top" style="position:relative;z-index:3">
+<div class="poster">
+<div class="top">
 <h1>أنين الروح | مناجاة ومدح</h1>
 <b>@aneenalrouh1</b>
 <p>🥀 حين يعجز القلب عن الكلام… يناجي الله<br>🕊️ ويبوح بحب رسول الله ﷺ</p>
 </div>
-<div class="torn" style="position:relative;z-index:3"></div>
-
-<!-- مكان الراجل - فاضي - اسحب صورتك هنا -->
-<div class="man-drop empty" id="manBox">
-<div style="font-size:60px">👤</div>
-<div style="font-size:19px;font-weight:bold">مكان صورتك هنا</div>
-<div style="font-size:14px">اسحب صورتك من ملفاتك وحطها هنا</div>
-<input type="file" accept="image/*" onchange="loadMan(event)" style="margin-top:10px">
+<div class="torn"></div>
+<div class="me"><img src="photo.png"></div>
+<div class="video-box">
+<img src="video.jpg">
+<h3 style="color:#FFC107;margin:8px">الفيديو الجديد</h3>
+<a class="watch" id="watchBtn" href="https://www.tiktok.com/@aneenalrouh1" target="_blank">▶️ اضغط لمشاهدة الفيديو</a>
 </div>
-
-<!-- مكان الفيديو - فاضي -->
-<div class="video-drop" id="videoBox">
-<div style="font-size:40px">▶️</div>
-<div style="font-weight:bold">مكان صورة الفيديو هنا</div>
-<div style="font-size:13px">اسحب صورة الفيديو هنا</div>
-<input type="file" accept="image/*" onchange="loadVideo(event)" style="margin-top:8px">
-</div>
-
 <a class="follow" id="followBtn" href="https://www.tiktok.com/@aneenalrouh1" target="_blank">🔔 اشترك الآن - Follow</a>
 </div>
 
 <div class="panel">
-<h3 style="color:gold;text-align:center">⚙️ لوحة محمد - اسحب وحط</h3>
-<label>خلفية صفحة الأكونت:</label>
-<input type="file" accept="image/*" onchange="loadBg(event)">
-<label>صورتك:</label>
-<input type="file" accept="image/*" onchange="loadMan(event)">
-<label>صورة الفيديو:</label>
-<input type="file" accept="image/*" onchange="loadVideo(event)">
-<label>رابط الفيديو:</label>
+<h3 style="color:gold;text-align:center">⚙️ لوحة محمد - الروابط بس</h3>
+<label>رابط الفيديو الجديد:</label>
 <input id="videoLink" placeholder="الصق رابط الفيديو هنا">
 <label>رابط القناة لزر الاشتراك:</label>
 <input id="channelLink" value="https://www.tiktok.com/@aneenalrouh1">
-<button onclick="saveAll()">💾 حفظ وعمل لينك</button>
+<button onclick="saveAll()">💾 حفظ وعمل لينك للعملاء</button>
 <div id="shareOut" style="color:gold;word-break:break-all;margin-top:10px"></div>
+<p style="color:#aaa;font-size:12px">عشان تغير الخلفية: ارفع صورة جديدة باسم bg.jpg. عشان تغير صورتك: ارفع باسم photo.png. عشان تغير صورة الفيديو: ارفع باسم video.jpg</p>
 </div>
-
 <script>
-function loadBg(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let b=document.getElementById('bgBox');b.style.backgroundImage='url('+r.result+')';b.classList.remove('empty');b.innerHTML='';};r.readAsDataURL(f);}
-function loadMan(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let m=document.getElementById('manBox');m.classList.remove('empty');m.innerHTML='<img src="'+r.result+'">';};r.readAsDataURL(f);}
-function loadVideo(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let v=document.getElementById('videoBox');v.innerHTML='<img src="'+r.result+'"><a href="#" style="color:#000;font-weight:bold">▶️ اضغط لمشاهدة الفيديو</a>';};r.readAsDataURL(f);}
 function cleanLink(t){let m=t.match(/https?:\/\/[^\s\u0600-\u06FF]+/);return m?m[0]:t.trim();}
 function saveAll(){
 let v=cleanLink(document.getElementById('videoLink').value);
 let c=cleanLink(document.getElementById('channelLink').value);
 if(c)document.getElementById('followBtn').href=c;
+if(v)document.getElementById('watchBtn').href=v;
 let share=location.origin+location.pathname+'?v='+encodeURIComponent(v||'')+'&c='+encodeURIComponent(c||'');
-document.getElementById('shareOut').innerHTML='انسخ ده واعمله قصير في is.gd باسم anin-rouh:<br><b>'+share+'</b>';
+document.getElementById('shareOut').innerHTML='ده لينك العملاء، انسخه وابعته:<br><b>'+share+'</b><br>واعمله قصير في is.gd باسم anin-rouh';
 }
 const p=new URLSearchParams(location.search);
-if(p.get('v')){document.querySelector('.panel').style.display='none';}
+if(p.get('v')){document.querySelector('.panel').style.display='none';document.getElementById('watchBtn').href=p.get('v');}
 if(p.get('c'))document.getElementById('followBtn').href=p.get('c');
-
-// سحب وإفلات
-['bgBox','manBox','videoBox'].forEach(id=>{
-let el=document.getElementById(id);
-el.ondragover=e=>{e.preventDefault();el.style.borderColor='gold';};
-el.ondrop=e=>{e.preventDefault();let f=e.dataTransfer.files[0];if(!f)return;let fake={target:{files:[f]}};if(id=='bgBox')loadBg(fake);if(id=='manBox')loadMan(fake);if(id=='videoBox')loadVideo(fake);};
-});
 </script>
 </body>
 </html>
